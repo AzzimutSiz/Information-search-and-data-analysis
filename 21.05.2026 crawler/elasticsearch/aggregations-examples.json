@@ -1,0 +1,71 @@
+{
+  "terms_by_author": {
+    "size": 0,
+    "aggs": {
+      "by_author": {
+        "terms": {
+          "field": "author.keyword",
+          "size": 10,
+          "order": { "_count": "desc" }
+        }
+      }
+    }
+  },
+  "publications_per_day": {
+    "size": 0,
+    "aggs": {
+      "publications_per_day": {
+        "date_histogram": {
+          "field": "publishedAt",
+          "calendar_interval": "day",
+          "min_doc_count": 1
+        }
+      }
+    }
+  },
+  "publications_per_month": {
+    "size": 0,
+    "aggs": {
+      "publications_per_month": {
+        "date_histogram": {
+          "field": "publishedAt",
+          "calendar_interval": "month"
+        }
+      }
+    }
+  },
+  "author_and_day": {
+    "size": 0,
+    "aggs": {
+      "author_and_day": {
+        "multi_terms": {
+          "terms": [
+            { "field": "author.keyword" },
+            { "field": "publishedAt" }
+          ],
+          "size": 20,
+          "order": { "_count": "desc" }
+        }
+      }
+    }
+  },
+  "authors_per_day": {
+    "size": 0,
+    "aggs": {
+      "per_day": {
+        "date_histogram": {
+          "field": "publishedAt",
+          "calendar_interval": "day"
+        },
+        "aggs": {
+          "authors_that_day": {
+            "terms": {
+              "field": "author.keyword",
+              "size": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

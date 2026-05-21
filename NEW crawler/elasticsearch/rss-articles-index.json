@@ -1,0 +1,33 @@
+{
+  "index": "rss-articles",
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "analyzer": {
+        "ru_text": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "russian_stem"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "id": { "type": "keyword" },
+      "title": { "type": "text", "analyzer": "ru_text", "search_analyzer": "ru_text" },
+      "publishedAt": { "type": "date" },
+      "text": { "type": "text", "analyzer": "ru_text", "search_analyzer": "ru_text" },
+      "link": { "type": "keyword" },
+      "author": {
+        "type": "text",
+        "analyzer": "ru_text",
+        "search_analyzer": "ru_text",
+        "fields": {
+          "keyword": { "type": "keyword" }
+        }
+      }
+    }
+  }
+}
